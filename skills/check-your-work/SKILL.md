@@ -53,3 +53,7 @@ A real win makes the code better on inputs the check has never seen: a better al
 When a check is easy to game without noticing, like a timing on a fixed input, keep a few **holdout** cases you never look at while working. Run them at the end. If the check improved and the holdout didn't, you fit the check, not the goal.
 
 Ask your human only when a check fails and you can't explain why, or the next step needs something only they can give.
+
+## Site pages: load them in a browser
+
+After editing site components or pages, open each affected page in a browser and check for the Vite error overlay, console errors, and that every `/_nuxt/` asset it links returns 200. A curl 200 on the page proves nothing: on 2026-10-18 removing the `<style>` block from an SFC left a stale style module in the Nuxt dev server's graph, the page returned 200, its CSS URL failed with a PostCSS overlay, and the page broke for the user. After removing or restructuring an SFC's blocks, restart the dev server. Don't name a `public/` folder like a route: `public/playground/` made `/playground` 301 to a directory.
