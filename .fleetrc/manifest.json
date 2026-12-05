@@ -13,14 +13,22 @@
     {
       "id": "nuxt",
       "git": "onmax/nuxt-skills",
-      "skills": "skills/*"
+      "skills": "skills/*",
+      "exclude": ["vue-debug-guides", "nuxt-studio", "nuxt-users", "unocss", "nuxt-better-auth", "nuxt-content", "yapyak", "vueuse-functions", "selaras", "nuxthub", "reka-ui", "nuxt-seo", "arkenv", "nuxt-i18n", "nuxt-protokit", "nuxt-modules", "regle"]
     },
     {
       "id": "drop",
       "git": "vite-hub/drop",
       "skills": "skills/*",
       "exclude": [
-        "handoff"
+        "handoff",
+        "code-along",
+        "slidev",
+        "skill-hub",
+        "learning",
+        "pr-evidence",
+        "review-folder",
+        "show-me"
       ]
     },
     {
@@ -28,7 +36,9 @@
       "git": "onmax/comark-ui",
       "skills": "skills/*",
       "exclude": [
-        "report"
+        "report",
+        "teach-lesson",
+        "review-document"
       ]
     },
     {
