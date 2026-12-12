@@ -23,8 +23,9 @@ Scope also grows quietly. A unit belongs in the plan when the scope sentence nee
 
 Your session coordinates: it holds the scope sentence, the plan, and the check, and subagents build the units. Implementing fills your context, and a full context is where scope shrinks.
 
-- **Fable 5.2 plans and steers.** It drafts the plan and reviews progress at every checkpoint. Claude Code: `Agent` with `model: "fable"`, `effort: "high"`, `subagent_type: "general-purpose"`, `run_in_background: false`. Make one Fable call per planning step or checkpoint; Fable's usage limit is tighter than Opus's. If the call fails, do that step yourself and say so in one line.
-- **The unit picks the worker model,** unless the user names one. Mechanical units (codemods, renames, applying a decided pattern) run on Sonnet 5.5 at medium effort. Read-only inventory runs on Haiku 5.5. Units that need design or debugging run on Opus 5.5 at high effort. Fable only plans and decides; it builds nothing. Claude Code: `Agent` with `model` and `effort`.
+- **On GPT 6.3 Astra, keep the planner, workers and reviewers on Astra.** Use native subagents that inherit the parent model. Switch models only for a role the user explicitly assigns to another model.
+- **For other parents**, unless the user names a model, use Fable 5.2 at high effort for planning and checkpoints, Sonnet 5.5 at medium effort for mechanical units, Haiku 5.5 for inventories and Opus 5.5 at high effort for design or debugging.
+- Make one planner call per planning step or checkpoint. If it fails, do that step yourself and say so in one line.
 - **Workers batch reads and stop at a cap.** One `rg` or multi-file read per turn, not one `sed -n` per file. A unit past 150 turns or 120K context commits, reports what is left, and stops; send the rest out as a new unit.
 - Each worker brief carries the scope sentence, one unit, the check that proves it done, the files to read, and the plan link. The worker finishes the unit whole or reports a blocker; it never ships a smaller unit. It replies in under 150 words: the result, the check's output, the PR or commit, and any blocker. Batch small units of the same kind into one worker.
 - A **round** is one wave of up to 3 workers running at once. A worker that writes alongside other writers gets its own worktree.
@@ -36,20 +37,20 @@ Your session coordinates: it holds the scope sentence, the plan, and the check, 
    Done when each kept blocker is backed by something you checked.
 2. **Check.** Find what proves the work right (a reference implementation, tests, a spec, known-good outputs, a benchmark) and turn it into a check with the first four steps of `check-your-work`. If none exists, building one is the first unit.
    Done when the check runs, has gone red on a broken version, and has a baseline.
-3. **Plan.** Brief Fable with the scope sentence, the blockers, the check and its baseline, the user's words, and the paths to read. Ask it for every unit the scope sentence needs, each with its check, the order of the rounds, which units can share a worker, and the point where the work is done. Correct anything you can disprove by checking (a file that doesn't exist, a test that already passes), then publish the plan.
+3. **Plan.** Brief the planner with the scope sentence, the blockers, the check and its baseline, the user's words, and the paths to read. Ask it for every unit the scope sentence needs, each with its check, the order of the rounds, which units can share a worker, and the point where the work is done. Correct anything you can disprove by checking (a file that doesn't exist, a test that already passes), then publish the plan.
    Done when the plan page lists every unit and a worker could start any unit from its brief alone.
-4. **Build.** Send out units a round at a time, verify each, keep what passes, send back what fails. Throwaway code is cheap: comparison scripts, parallel attempts where most get deleted. Compare against the real thing, list every known difference from the reference, and get a review from another model family for risky changes. After every 2 rounds, hold a checkpoint.
+4. **Build.** Send out units a round at a time, verify each, keep what passes, send back what fails. Throwaway code is cheap: comparison scripts, parallel attempts where most get deleted. Compare against the real thing, list every known difference from the reference, and get an independent review for risky changes. After every 2 rounds, hold a checkpoint.
    Done when every unit has passed its check or is stopped by a real blocker.
 5. **Finish.** Do the remaining authorized work yourself (the push, the PR) instead of offering it.
    Done when only real blockers are left.
 
 ## Checkpoint
 
-Every 2 rounds, give Fable the plan link, the scope sentence, and each unit's status with its check output since the last checkpoint. Ask:
+Every 2 rounds, give the planner the plan link, the scope sentence, and each unit's status with its check output since the last checkpoint. Ask:
 
 > Audit this progress against the scope sentence. Which units are done and should stay closed? Which work is going in circles: the same unit retried, review or test rounds that keep finding small things, fixes that undo earlier fixes? Which planned units does the scope sentence not need? What should the next 2 rounds be, or is the work done? Be decisive. Read whatever you need; edit nothing. Dropping part of the scope sentence needs a real blocker (law, license, security, safety, unapproved money, a user limit, a step needing the user in person); name it if you drop something.
 
-Adopt the answer: update the plan page, close what Fable closed, and send out the rounds it named. Overrule it only on a fact you checked, and note on the plan page what you checked. When Fable says the work is done, go to Finish.
+Adopt the answer: update the plan page, close what the planner closed, and send out the rounds it named. Overrule it only on a fact you checked, and note on the plan page what you checked. When the planner says the work is done, go to Finish.
 
 Hold an extra checkpoint before a third review or test round on the same PR, and when the plan has grown past what the scope sentence asks.
 
