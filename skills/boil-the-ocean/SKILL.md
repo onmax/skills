@@ -24,7 +24,7 @@ Scope also grows quietly. A unit belongs in the plan when the scope sentence nee
 Your session coordinates: it holds the scope sentence, the plan, and the check, and subagents build the units. Implementing fills your context, and a full context is where scope shrinks.
 
 - **On GPT 6.3 Astra, keep the planner, workers and reviewers on Astra.** Use native subagents that inherit the parent model. Switch models only for a role the user explicitly assigns to another model.
-- **For other parents**, unless the user names a model, use Fable 5.2 at high effort for planning and checkpoints, Sonnet 5.5 at medium effort for mechanical units, Haiku 5.5 for inventories and Opus 5.5 at high effort for design or debugging.
+- **For other parents**, unless the user names a model, use Fable 5.2 at high effort for planning and checkpoints, Sonnet 5.5 at medium effort for mechanical units, Haiku 5.5 for inventories and Opus at high effort for design or debugging.
 - Make one planner call per planning step or checkpoint. If it fails, do that step yourself and say so in one line.
 - **Workers batch reads and stop at a cap.** One `rg` or multi-file read per turn, not one `sed -n` per file. A unit past 150 turns or 120K context commits, reports what is left, and stops; send the rest out as a new unit.
 - Each worker brief carries the scope sentence, one unit, the check that proves it done, the files to read, and the plan link. The worker finishes the unit whole or reports a blocker; it never ships a smaller unit. It replies in under 150 words: the result, the check's output, the PR or commit, and any blocker. Batch small units of the same kind into one worker.
