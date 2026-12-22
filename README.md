@@ -4,7 +4,6 @@ Agent skills I use every day with Claude Code and Codex. Each one is a folder wi
 
 | Skill | Use it when |
 | --- | --- |
-| [`paper-cuts`](skills/paper-cuts/SKILL.md) | Use before ending a turn in which you hit a paper cut: a bug or gap in a library or tool we use, a surprise on the machine, or something you were blocked from doing. |
 | [`boil-the-ocean`](skills/boil-the-ocean/SKILL.md) | Use for any big task, one that spans many files, steps, or sessions or would take a person days or more, and whenever you are tempted to cut scope or leave part of a task for later. |
 | [`research`](skills/research/SKILL.md) | Use when the user asks how others or the industry handle something, what the standard is, or wants evidence before a decision. |
 | [`check-your-work`](skills/check-your-work/SKILL.md) | Use before fixing a bug, adding a feature, refactoring, porting, or speeding up code, or when asked to verify a change, prove it works, or keep going until it passes. |
