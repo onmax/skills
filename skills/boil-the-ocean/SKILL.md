@@ -11,7 +11,7 @@ Deliver the whole request, and spend as little as it takes. Current models do in
 
 Write the request as one sentence at its full size: the **scope sentence**. Measure every plan, brief, and report against it until the end.
 
-Keep the plan outside your context, where it survives compaction and subagents. Before building, put it on a page every worker and the user can read: the scope sentence on top, then every unit with its check and status. Update it in place as units land, give every worker the link, and read the user's comments on it. Without such a page, keep the plan in a file under `/tmp`. A unit leaves the plan only as done or as stopped by a real blocker.
+Keep the plan outside your context, where it survives compaction and subagents. Before building, put it on a page every worker and the user can read: the scope sentence on top, then every unit with its check and status. Update it in place as units land, give every worker the link, and read the user's comments on it. Without such a page, keep the plan in a file in the scratchpad folder, or one the worktree ignores. A unit leaves the plan only as done or as stopped by a real blocker.
 
 Scope shrinks quietly as context fills. When your draft says "for v2", "for now", "start simpler", "out of scope", "a follow-up", "phase 2", or picks an approach because it is easier, put the cut part back.
 

@@ -27,7 +27,7 @@ For a task too big to hold in one sitting, such as a rewrite or a port, start wi
    - Make one change for one reason, and guess its effect first. A guess that is far off means your picture of the code is wrong, so look closer before the next change.
    - Run the check and the guards.
    - Confirm the check is untouched: `git diff --quiet <start> -- <check files> || echo "CHECK CHANGED"`.
-   - Better and every guard green: commit, with the idea as the message. Otherwise undo the change fully (`git restore . && git clean -fd` for files you added) and move on.
+   - Better and every guard green: commit, with the idea as the summary of a conventional commit. Otherwise undo the change fully (`git restore . && git clean -fd` for files you added) and move on.
    - Log each try in one line on disk (idea, score, kept or undone), so a restart or a compacted context doesn't retry dead ideas.
    Done when the check meets the bar, or after five tries in a row with no gain. On a stall, find out why before trying more: profile, make the check finer, or ask whether the approach can reach the bar at all.
 
